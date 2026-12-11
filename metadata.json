@@ -1,0 +1,8 @@
+{
+  "name": "Salikram Timalsina Personal Website",
+  "description": "Personal website of Salikram Timalsina — Writer, Creator \u0026 Explorer. Articles, blog stories, videos, Himalayan photography gallery, and useful documents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

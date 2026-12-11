@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --color-primary: #0878F9;
+    --color-navy: #071A3A;
+    --color-footer: #00132F;
+    --color-surface: #FFFFFF;
+    --color-surface-soft: #F1F7FF;
+    --color-gold: #FFB900;
+    --color-body: #172B4D;
+  }
+
+  html {
+    font-family: var(--cms-body-font, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+    font-size: var(--cms-base-font-size, 16px);
+    line-height: var(--cms-line-height, 1.65);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--cms-heading-font, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  }
+}
+
+.font-script {
+  font-family: 'Dancing Script', cursive;
+}
+
+.font-serif-quote {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+}
+
+.ticker-container:hover .animate-ticker {
+  animation-play-state: paused;
+}
+
+.animate-ticker-paused {
+  animation-play-state: paused !important;
+}
+
+/* Clean horizontal scrollbar suppression for mobile snap carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ticker {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.cms-rich-content h1 { font-size: 1.875rem; font-weight: 800; margin: 1.25rem 0 0.75rem; line-height: 1.2; }
+.cms-rich-content h2 { font-size: 1.5rem; font-weight: 700; margin: 1.15rem 0 0.65rem; line-height: 1.25; }
+.cms-rich-content h3 { font-size: 1.25rem; font-weight: 700; margin: 1rem 0 0.5rem; line-height: 1.3; }
+.cms-rich-content h4 { font-size: 1.125rem; font-weight: 700; margin: 0.9rem 0 0.45rem; }
+.cms-rich-content h5 { font-size: 1rem; font-weight: 700; margin: 0.8rem 0 0.4rem; }
+.cms-rich-content h6 { font-size: 0.875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin: 0.75rem 0 0.35rem; }
+.cms-rich-content p { margin: 0.75rem 0; line-height: 1.7; }
+.cms-rich-content ul { list-style: disc; padding-left: 1.5rem; margin: 0.75rem 0; }
+.cms-rich-content ol { list-style: decimal; padding-left: 1.5rem; margin: 0.75rem 0; }
+.cms-rich-content li { margin: 0.35rem 0; }
+.cms-rich-content blockquote { border-left: 3px solid #FFB900; padding: 0.65rem 1rem; margin: 1rem 0; font-style: italic; background: rgba(8, 120, 249, 0.06); border-radius: 0.5rem; }
+.cms-rich-content a { color: #0878F9; text-decoration: underline; }
+.cms-rich-content hr { border: 0; border-top: 1px solid rgba(100, 116, 139, 0.25); margin: 1.5rem 0; }
+.cms-rich-content pre { background: #071A3A; color: #E6EFFC; padding: 0.85rem 1rem; border-radius: 0.75rem; overflow-x: auto; font-size: 0.825rem; margin: 1rem 0; }
+.cms-rich-content code { font-family: ui-monospace, monospace; background: rgba(8, 120, 249, 0.1); padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-size: 0.875em; }
+.cms-rich-content pre code { background: transparent; padding: 0; }
+.cms-rich-content figure { margin: 1.25rem 0; }
+.cms-rich-content figure img { border-radius: 0.75rem; max-width: 100%; height: auto; }
+.cms-rich-content figcaption { font-size: 0.75rem; color: #516382; margin-top: 0.4rem; text-align: center; }
+.cms-rich-content table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem; }
+.cms-rich-content th, .cms-rich-content td { border: 1px solid rgba(100, 116, 139, 0.25); padding: 0.5rem 0.75rem; text-align: left; }
+.cms-rich-content th { background: rgba(8, 120, 249, 0.08); font-weight: 700; }
+
