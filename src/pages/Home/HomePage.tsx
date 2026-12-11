@@ -245,260 +245,280 @@ export function HomePage() {
       {/* CREATOR DASHBOARD & HERO SHOWCASE */}
       {(home.hero.visible || home.exploreWorld.visible || home.socialSection.visible || home.highlightsSection.visible) && (
         <section className="relative overflow-hidden bg-gradient-to-b from-[#D7E8FD] via-[#ECF4FF] to-[#F7FAFF] dark:from-[#051430] dark:via-[#071A3C] dark:to-[#040E21] border-b border-[#DCE8FB] dark:border-[#16305C]">
-          <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* MAIN CREATOR AREA */}
-              <div
-                className={`${
-                  home.socialSection.visible || home.highlightsSection.visible
-                    ? 'lg:col-span-8'
-                    : 'lg:col-span-12'
-                } flex flex-col gap-5`}
-              >
-                {/* HERO SHOWCASE CARD */}
-                {home.hero.visible && (
-                  <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#C6E0FF] via-[#E3F0FF] to-[#F4F9FF] dark:from-[#081C40] dark:via-[#0A224D] dark:to-[#06142E] border border-[#C7DDFC] dark:border-[#1C3B70] shadow-md">
-                    <svg
-                      viewBox="0 0 1200 420"
-                      preserveAspectRatio="none"
-                      className="absolute inset-0 w-full h-full pointer-events-none opacity-45 dark:opacity-25"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M0,420 L0,255 L110,195 L220,245 L370,145 L510,228 L680,132 L850,215 L850,420 Z"
-                        className="fill-[#B2D1FA] dark:fill-[#133166]"
-                      />
-                      <path
-                        d="M0,420 L0,315 L140,270 L290,315 L450,245 L630,305 L810,255 L810,420 Z"
-                        className="fill-[#95BDF4] dark:fill-[#0B1F47]"
-                      />
-                    </svg>
+          <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 space-y-6">
+            {/* HERO SHOWCASE CARD */}
+            {home.hero.visible && (
+              <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#C6E0FF] via-[#E3F0FF] to-[#F4F9FF] dark:from-[#081C40] dark:via-[#0A224D] dark:to-[#06142E] border border-[#C7DDFC] dark:border-[#1C3B70] shadow-md">
+                <svg
+                  viewBox="0 0 1200 420"
+                  preserveAspectRatio="none"
+                  className="absolute inset-0 w-full h-full pointer-events-none opacity-45 dark:opacity-25"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0,420 L0,255 L110,195 L220,245 L370,145 L510,228 L680,132 L850,215 L850,420 Z"
+                    className="fill-[#B2D1FA] dark:fill-[#133166]"
+                  />
+                  <path
+                    d="M0,420 L0,315 L140,270 L290,315 L450,245 L630,305 L810,255 L810,420 Z"
+                    className="fill-[#95BDF4] dark:fill-[#0B1F47]"
+                  />
+                </svg>
 
-                    {home.hero.decorativePineImage && (
-                      <div className="hidden sm:block absolute left-0 bottom-0 w-20 lg:w-24 h-40 lg:h-44 pointer-events-none opacity-80 dark:opacity-50">
-                        <SafeImage
-                          src={home.hero.decorativePineImage}
-                          alt="Himalayan pine trees"
-                          loading="eager"
-                          className="w-full h-full object-cover object-left-bottom [mask-image:linear-gradient(to_right,black_45%,transparent_100%)]"
-                        />
+                {home.hero.decorativePineImage && (
+                  <div className="hidden sm:block absolute left-0 bottom-0 w-20 lg:w-28 h-40 lg:h-48 pointer-events-none opacity-80 dark:opacity-50">
+                    <SafeImage
+                      src={home.hero.decorativePineImage}
+                      alt="Himalayan pine trees"
+                      loading="eager"
+                      className="w-full h-full object-cover object-left-bottom [mask-image:linear-gradient(to_right,black_45%,transparent_100%)]"
+                    />
+                  </div>
+                )}
+
+                <div className="relative p-5 sm:p-7 lg:p-9 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                  {/* Mobile Photo Banner */}
+                  <div className="md:hidden relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-md border border-white/60 dark:border-[#244682]">
+                    <SafeImage
+                      src={home.hero.personalPhoto}
+                      alt={home.hero.personalPhotoAlt}
+                      loading="eager"
+                      className="w-full h-full object-cover object-center"
+                    />
+                    <div className="absolute right-3 bottom-2.5 text-right pointer-events-none select-none">
+                      <p className="font-script text-lg font-bold text-white drop-shadow-[0_2px_6px_rgba(0,19,47,0.85)] leading-tight">
+                        {home.hero.rightScriptTop} {home.hero.rightScriptBottom}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Intro & Actions */}
+                  <div
+                    className={`md:col-span-7 z-10 ${
+                      home.hero.decorativePineImage && home.hero.imagePosition !== 'left'
+                        ? 'sm:pl-10 lg:pl-14'
+                        : 'sm:pl-2'
+                    } ${home.hero.imagePosition === 'left' ? 'md:order-2' : 'md:order-1'}`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className="font-script text-2xl sm:text-3xl font-bold text-[#071A3A] dark:text-[#F5F9FF]">
+                        {home.hero.greeting}
+                      </span>
+                      <GoldenSwoosh className="w-20 sm:w-24 h-2.5 mt-1" />
+                    </div>
+
+                    <div className="relative inline-block mt-0.5">
+                      <h1 className="text-3xl sm:text-4xl xl:text-[46px] font-extrabold tracking-tight text-[#071A3A] dark:text-white leading-[1.08] pr-10 text-balance">
+                        {home.hero.mainHeading || home.hero.name}
+                      </h1>
+                      <CrownAccent className="w-8 h-6 sm:w-9 sm:h-7 absolute -top-3.5 right-0 rotate-12" />
+                    </div>
+
+                    <p className="mt-2 text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#172B4D] dark:text-[#9FC0ED] uppercase">
+                      {home.hero.tagline}
+                    </p>
+
+                    <blockquote className="mt-4 flex items-start gap-2">
+                      <span
+                        className="font-serif-quote text-3xl leading-none text-[#FFB900] select-none -mt-1"
+                        aria-hidden="true"
+                      >
+                        “
+                      </span>
+                      <p className="font-serif-quote italic text-lg sm:text-xl font-medium text-[#071A3A] dark:text-[#F0F6FF] leading-snug">
+                        {home.hero.quote}
+                      </p>
+                    </blockquote>
+
+                    <p className="mt-2.5 text-xs sm:text-sm text-[#172B4D] dark:text-[#C4D6F2] max-w-xl leading-relaxed">
+                      {home.hero.intro}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                      <Link
+                        to={home.hero.primaryButtonUrl || '/about'}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0878F9] hover:bg-[#0665D4] text-white text-xs sm:text-sm font-semibold shadow-md shadow-[#0878F9]/30 transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap"
+                      >
+                        <span>{home.hero.primaryButtonLabel || 'Explore My Journey'}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+
+                      {home.hero.secondaryButtonAction === 'link' ? (
+                        <Link
+                          to={home.hero.secondaryButtonUrl || '/videos'}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#071A3A]/70 dark:border-white/50 bg-white/80 dark:bg-[#0B1E42]/80 hover:bg-white dark:hover:bg-[#112A58] text-[#071A3A] dark:text-white text-xs sm:text-sm font-semibold transition-all duration-150 whitespace-nowrap"
+                        >
+                          <PlayCircle className="w-4 h-4 text-[#0878F9] dark:text-[#FFB900]" />
+                          <span>{home.hero.secondaryButtonLabel || 'Watch About Me'}</span>
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setWatchModalOpen(true)}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#071A3A]/70 dark:border-white/50 bg-white/80 dark:bg-[#0B1E42]/80 hover:bg-white dark:hover:bg-[#112A58] text-[#071A3A] dark:text-white text-xs sm:text-sm font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer"
+                        >
+                          <PlayCircle className="w-4 h-4 text-[#0878F9] dark:text-[#FFB900]" />
+                          <span>{home.hero.secondaryButtonLabel || 'Watch About Me'}</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Desktop/Tablet Personal Portrait */}
+                  <div
+                    className={`hidden md:flex md:col-span-5 relative ${
+                      home.hero.imagePosition === 'left' ? 'md:order-1 justify-start' : 'md:order-2 justify-end'
+                    }`}
+                  >
+                    <div className="relative w-full max-w-[440px] aspect-[4/3.15] rounded-2xl overflow-hidden shadow-xl border border-white/70 dark:border-[#244682]">
+                      <SafeImage
+                        src={home.hero.personalPhoto}
+                        alt={home.hero.personalPhotoAlt}
+                        loading="eager"
+                        className="w-full h-full object-cover object-center"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#00132F]/70 to-transparent pointer-events-none" />
+                      <div className="absolute right-3.5 bottom-3 text-right pointer-events-none select-none">
+                        <p className="font-script text-lg xl:text-xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,19,47,0.85)] leading-tight">
+                          {home.hero.rightScriptTop}
+                        </p>
+                        <p className="font-script text-lg xl:text-xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,19,47,0.85)] leading-tight">
+                          {home.hero.rightScriptBottom}
+                        </p>
+                        <GoldenSwoosh className="w-20 h-2 ml-auto mt-0.5" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* BALANCED TWO-COLUMN HUB: EXPLORE MY WORLD + HIGHLIGHTS (LEFT) & CONNECT WITH ME (RIGHT) */}
+            {(home.exploreWorld.visible || home.highlightsSection.visible || home.socialSection.visible) && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                {/* LEFT COLUMN: EXPLORE MY WORLD + LATEST HIGHLIGHTS */}
+                {(home.exploreWorld.visible || home.highlightsSection.visible) && (
+                  <div
+                    className={`${
+                      home.socialSection.visible ? 'lg:col-span-6' : 'lg:col-span-12'
+                    } flex flex-col gap-5`}
+                  >
+                    {home.exploreWorld.visible && (
+                      <div
+                        aria-label="Creator showcase areas"
+                        className="bg-white dark:bg-[#0A1A36] rounded-3xl border border-[#DCE8FB] dark:border-[#1B3562] shadow-sm p-5 sm:p-6"
+                      >
+                        <div className="flex items-center justify-between gap-3 mb-4">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="w-1.5 h-5 rounded-full bg-[#0878F9] shrink-0" aria-hidden="true" />
+                            <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-[#071A3A] dark:text-white truncate">
+                              {home.exploreWorld.heading}
+                            </h2>
+                          </div>
+                          <span className="text-xs font-medium text-[#516382] dark:text-[#96AED6] whitespace-nowrap shrink-0">
+                            {home.exploreWorld.slogan}
+                          </span>
+                        </div>
+
+                        <div
+                          className={`grid grid-cols-2 ${
+                            home.socialSection.visible ? 'sm:grid-cols-2' : 'sm:grid-cols-4'
+                          } gap-3.5`}
+                        >
+                          {creatorPillars.map((pillar) => {
+                            const IconComp = pillar.icon;
+                            return (
+                              <a
+                                key={pillar.id}
+                                href={pillar.href}
+                                className="group relative h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#CFE0FB] dark:border-[#1D3B70] bg-[#071A3A] shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0878F9]"
+                              >
+                                <SafeImage
+                                  src={pillar.image}
+                                  alt={pillar.label}
+                                  loading="eager"
+                                  className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-300"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#00132F]/95 via-[#00132F]/45 to-[#00132F]/15" />
+
+                                <div className="absolute inset-0 p-3.5 flex flex-col justify-between text-white">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span
+                                      className={`w-8 h-8 rounded-xl ${pillar.badgeBg} text-white flex items-center justify-center shadow-md`}
+                                    >
+                                      <IconComp className="w-4 h-4" />
+                                    </span>
+                                    <span className="text-[10px] font-bold tracking-wide uppercase text-white/90 bg-black/35 backdrop-blur-xs px-2 py-0.5 rounded-md tabular-nums">
+                                      {pillar.countLabel}
+                                    </span>
+                                  </div>
+
+                                  <div>
+                                    <h3 className="text-sm sm:text-base font-extrabold leading-tight group-hover:text-[#7CC0FF] transition-colors">
+                                      {pillar.label}
+                                    </h3>
+                                    <p className="text-[11px] text-white/80 mt-0.5 flex items-center justify-between">
+                                      <span>{pillar.subtitle}</span>
+                                      <ArrowRight className="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform" />
+                                    </p>
+                                  </div>
+                                </div>
+                              </a>
+                            );
+                          })}
+                        </div>
                       </div>
                     )}
 
-                    <div className="relative p-5 sm:p-7 lg:p-8 grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-4 items-center">
-                      {/* Mobile Photo Banner */}
-                      <div className="md:hidden relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-md border border-white/60 dark:border-[#244682]">
-                        <SafeImage
-                          src={home.hero.personalPhoto}
-                          alt={home.hero.personalPhotoAlt}
-                          loading="eager"
-                          className="w-full h-full object-cover object-center"
-                        />
-                        <div className="absolute right-3 bottom-2.5 text-right pointer-events-none select-none">
-                          <p className="font-script text-lg font-bold text-white drop-shadow-[0_2px_6px_rgba(0,19,47,0.85)] leading-tight">
-                            {home.hero.rightScriptTop} {home.hero.rightScriptBottom}
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Intro & Actions */}
-                      <div
-                        className={`md:col-span-7 z-10 sm:pl-2 ${
-                          home.hero.imagePosition === 'left' ? 'md:order-2' : 'md:order-1'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span className="font-script text-2xl sm:text-3xl font-bold text-[#071A3A] dark:text-[#F5F9FF]">
-                            {home.hero.greeting}
-                          </span>
-                          <GoldenSwoosh className="w-20 sm:w-24 h-2.5 mt-1" />
-                        </div>
-
-                        <div className="relative inline-block mt-0.5">
-                          <h1 className="text-3xl sm:text-4xl xl:text-[46px] font-extrabold tracking-tight text-[#071A3A] dark:text-white leading-[1.06] pr-10 text-balance">
-                            {home.hero.mainHeading || home.hero.name}
-                          </h1>
-                          <CrownAccent className="w-8 h-6 sm:w-9 sm:h-7 absolute -top-3.5 right-0 rotate-12" />
-                        </div>
-
-                        <p className="mt-2 text-[11px] sm:text-xs font-bold tracking-[0.22em] text-[#172B4D] dark:text-[#9FC0ED] uppercase">
-                          {home.hero.tagline}
-                        </p>
-
-                        <blockquote className="mt-4 flex items-start gap-2">
-                          <span
-                            className="font-serif-quote text-3xl leading-none text-[#FFB900] select-none -mt-1"
-                            aria-hidden="true"
-                          >
-                            “
-                          </span>
-                          <p className="font-serif-quote italic text-lg sm:text-xl font-medium text-[#071A3A] dark:text-[#F0F6FF] leading-snug">
-                            {home.hero.quote}
-                          </p>
-                        </blockquote>
-
-                        <p className="mt-2.5 text-xs sm:text-sm text-[#172B4D] dark:text-[#C4D6F2] max-w-md leading-relaxed">
-                          {home.hero.intro}
-                        </p>
-
-                        <div className="mt-5 flex flex-wrap items-center gap-3">
-                          <Link
-                            to={home.hero.primaryButtonUrl || '/about'}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0878F9] hover:bg-[#0665D4] text-white text-xs sm:text-sm font-semibold shadow-md shadow-[#0878F9]/30 transition-all duration-150 hover:-translate-y-0.5 whitespace-nowrap"
-                          >
-                            <span>{home.hero.primaryButtonLabel || 'Explore My Journey'}</span>
-                            <ArrowRight className="w-4 h-4" />
-                          </Link>
-
-                          {home.hero.secondaryButtonAction === 'link' ? (
-                            <Link
-                              to={home.hero.secondaryButtonUrl || '/videos'}
-                              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#071A3A]/70 dark:border-white/50 bg-white/80 dark:bg-[#0B1E42]/80 hover:bg-white dark:hover:bg-[#112A58] text-[#071A3A] dark:text-white text-xs sm:text-sm font-semibold transition-all duration-150 whitespace-nowrap"
-                            >
-                              <PlayCircle className="w-4 h-4 text-[#0878F9] dark:text-[#FFB900]" />
-                              <span>{home.hero.secondaryButtonLabel || 'Watch About Me'}</span>
-                            </Link>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => setWatchModalOpen(true)}
-                              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#071A3A]/70 dark:border-white/50 bg-white/80 dark:bg-[#0B1E42]/80 hover:bg-white dark:hover:bg-[#112A58] text-[#071A3A] dark:text-white text-xs sm:text-sm font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer"
-                            >
-                              <PlayCircle className="w-4 h-4 text-[#0878F9] dark:text-[#FFB900]" />
-                              <span>{home.hero.secondaryButtonLabel || 'Watch About Me'}</span>
-                            </button>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Desktop/Tablet Personal Portrait */}
-                      <div
-                        className={`hidden md:flex md:col-span-5 relative justify-end ${
-                          home.hero.imagePosition === 'left' ? 'md:order-1' : 'md:order-2'
-                        }`}
-                      >
-                        <div className="relative w-full aspect-[4/3.6] rounded-2xl overflow-hidden shadow-xl border border-white/70 dark:border-[#244682]">
-                          <SafeImage
-                            src={home.hero.personalPhoto}
-                            alt={home.hero.personalPhotoAlt}
-                            loading="eager"
-                            className="w-full h-full object-cover object-center"
-                          />
-                          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#00132F]/70 to-transparent pointer-events-none" />
-                          <div className="absolute right-3.5 bottom-3 text-right pointer-events-none select-none">
-                            <p className="font-script text-lg xl:text-xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,19,47,0.85)] leading-tight">
-                              {home.hero.rightScriptTop}
-                            </p>
-                            <p className="font-script text-lg xl:text-xl font-bold text-white drop-shadow-[0_2px_6px_rgba(0,19,47,0.85)] leading-tight">
-                              {home.hero.rightScriptBottom}
-                            </p>
-                            <GoldenSwoosh className="w-20 h-2 ml-auto mt-0.5" />
+                    {home.highlightsSection.visible && (
+                      <div className="bg-white dark:bg-[#0A1A36] rounded-3xl border border-[#DCE8FB] dark:border-[#1B3562] shadow-sm p-5 sm:p-6">
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <Bell className="w-4 h-4 text-[#0878F9] shrink-0" />
+                            <h2 className="text-sm font-extrabold text-[#071A3A] dark:text-white uppercase tracking-wider truncate">
+                              {home.highlightsSection.heading || 'Latest Highlights'}
+                            </h2>
                           </div>
+                          <span className="text-xs font-medium text-[#516382] dark:text-[#96AED6] tabular-nums whitespace-nowrap shrink-0">
+                            {activeUpdates.length} active
+                          </span>
                         </div>
+
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 divide-y sm:divide-y-0 divide-[#EDF3FD] dark:divide-[#162F59]">
+                          {activeUpdates.map((item) => (
+                            <li
+                              key={item.id}
+                              className="sm:border-b sm:border-[#EDF3FD] sm:dark:border-[#162F59]"
+                            >
+                              <Link
+                                to={item.route}
+                                className="group py-2.5 flex items-center justify-between gap-2.5 text-xs text-[#172B4D] dark:text-[#CFE0FC] hover:text-[#0878F9] dark:hover:text-[#63AAFF] transition-colors"
+                              >
+                                <span className="font-medium line-clamp-1">{item.text}</span>
+                                <ArrowRight className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                    </div>
+                    )}
                   </div>
                 )}
 
-                {/* CREATOR ACTIVITY OVERVIEW STRIP */}
-                {home.exploreWorld.visible && (
-                  <div aria-label="Creator showcase areas">
-                    <div className="flex items-center justify-between mb-3 px-0.5">
-                      <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-5 rounded-full bg-[#0878F9]" aria-hidden="true" />
-                        <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-[#071A3A] dark:text-white">
-                          {home.exploreWorld.heading}
-                        </h2>
-                      </div>
-                      <span className="text-xs font-medium text-[#516382] dark:text-[#96AED6]">
-                        {home.exploreWorld.slogan}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-                      {creatorPillars.map((pillar) => {
-                        const IconComp = pillar.icon;
-                        return (
-                          <a
-                            key={pillar.id}
-                            href={pillar.href}
-                            className="group relative h-36 sm:h-40 rounded-2xl overflow-hidden border border-[#CFE0FB] dark:border-[#1D3B70] bg-[#071A3A] shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0878F9]"
-                          >
-                            <SafeImage
-                              src={pillar.image}
-                              alt={pillar.label}
-                              loading="eager"
-                              className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-300"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#00132F]/95 via-[#00132F]/45 to-[#00132F]/15" />
-
-                            <div className="absolute inset-0 p-3.5 flex flex-col justify-between text-white">
-                              <div className="flex items-center justify-between gap-2">
-                                <span
-                                  className={`w-8 h-8 rounded-xl ${pillar.badgeBg} text-white flex items-center justify-center shadow-md`}
-                                >
-                                  <IconComp className="w-4 h-4" />
-                                </span>
-                                <span className="text-[10px] font-bold tracking-wide uppercase text-white/90 bg-black/35 backdrop-blur-xs px-2 py-0.5 rounded-md tabular-nums">
-                                  {pillar.countLabel}
-                                </span>
-                              </div>
-
-                              <div>
-                                <h3 className="text-sm sm:text-base font-extrabold leading-tight group-hover:text-[#7CC0FF] transition-colors">
-                                  {pillar.label}
-                                </h3>
-                                <p className="text-[11px] text-white/80 mt-0.5 flex items-center justify-between">
-                                  <span>{pillar.subtitle}</span>
-                                  <ArrowRight className="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform" />
-                                </p>
-                              </div>
-                            </div>
-                          </a>
-                        );
-                      })}
-                    </div>
+                {/* RIGHT COLUMN: CONNECT WITH ME (SOCIAL SHOWCASE & CONTROLLED EMBEDS) */}
+                {home.socialSection.visible && (
+                  <div
+                    className={
+                      home.exploreWorld.visible || home.highlightsSection.visible
+                        ? 'lg:col-span-6'
+                        : 'lg:col-span-12'
+                    }
+                  >
+                    <SocialShowcase />
                   </div>
                 )}
               </div>
-
-              {/* RIGHT SIDE PANEL: CONNECT WITH ME + LATEST HIGHLIGHTS */}
-              {(home.socialSection.visible || home.highlightsSection.visible) && (
-                <div className="lg:col-span-4 flex flex-col gap-5">
-                  <SocialShowcase />
-
-                  {home.highlightsSection.visible && (
-                    <div className="hidden lg:block bg-white dark:bg-[#0A1A36] rounded-3xl border border-[#DCE8FB] dark:border-[#1B3562] shadow-sm p-5">
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <div className="flex items-center gap-2">
-                          <Bell className="w-4 h-4 text-[#0878F9]" />
-                          <h2 className="text-sm font-extrabold text-[#071A3A] dark:text-white uppercase tracking-wider">
-                            {home.highlightsSection.heading || 'Latest Highlights'}
-                          </h2>
-                        </div>
-                        <span className="text-[11px] font-semibold text-[#516382] dark:text-[#96AED6] tabular-nums">
-                          {activeUpdates.length} active
-                        </span>
-                      </div>
-
-                      <ul className="divide-y divide-[#EDF3FD] dark:divide-[#162F59]">
-                        {activeUpdates.map((item) => (
-                          <li key={item.id}>
-                            <Link
-                              to={item.route}
-                              className="group py-2.5 flex items-center justify-between gap-2.5 text-xs text-[#172B4D] dark:text-[#CFE0FC] hover:text-[#0878F9] dark:hover:text-[#63AAFF] transition-colors"
-                            >
-                              <span className="font-medium line-clamp-1">{item.text}</span>
-                              <ArrowRight className="w-3.5 h-3.5 shrink-0 opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
+            )}
           </div>
         </section>
       )}
